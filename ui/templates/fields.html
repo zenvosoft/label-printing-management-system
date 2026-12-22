@@ -1,0 +1,4 @@
+{{define "content"}}{{$m := can $ "supervisor"}}
+<div class="page-head"><h1>Data fields</h1>{{if $m}}<div class="actions"><a class="button" href="/fields/new">Add data field</a></div>{{end}}</div>
+<p>Every item has a code, a name, and these values. A template shows them as <code>{item.key}</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>Name</th><th>Kind</th><th class="num">Characters</th><th></th></tr></thead><tbody>{{range .D}}<tr><td>{{if $m}}<a href="/fields/{{.ID}}/edit">{{.Key}}</a>{{else}}{{.Key}}{{end}}</td><td>{{.Name}}</td><td>{{.Kind}}{{if .Choices}}: {{join .Choices ", "}}{{end}}</td><td class="num">{{.Max}}</td><td>{{if not .Active}}{{badge "muted" "Not in use"}}{{else if .Required}}{{badge "info" "Required"}}{{end}}</td></tr>{{else}}<tr><td colspan="5" class="empty">No data fields yet. Add for example gtin, net content or storage text.</td></tr>{{end}}</tbody></table></div>{{end}}

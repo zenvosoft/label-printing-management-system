@@ -1,0 +1,10 @@
+{{define "content"}}{{$f := .D.F}}
+<h1>{{if .D.Edit}}Change variable{{else}}Add variable{{end}}, {{.D.Template.Code}} version {{.D.Version.No}}</h1>
+<form method="post" class="card">{{csrf $}}{{formerror $f}}
+<div class="form-grid">{{input $f "name" "Name, for example lot" "text" "required" "maxlength=20"}}{{input $f "label" "Question for the operator" "text" "required" "maxlength=60"}}{{choose $f "source" "Where the value comes from" .D.Sources "required"}}</div>
+<fieldset><legend>Typed for each job</legend><div class="form-grid">{{input $f "min" "Fewest characters, 0 if it may be empty" "number" "min=0"}}{{input $f "max" "Most characters" "number" "min=1"}}</div>{{checkbox $f "digits" "Digits only"}}</fieldset>
+<fieldset><legend>Chosen from a list</legend>{{input $f "choices" "Values, separated by commas" "text" "maxlength=500"}}</fieldset>
+<fieldset><legend>Dates</legend><div class="form-grid">{{input $f "format" "Format, with DD, MM, MMM, YY, YYYY" "text" "maxlength=20"}}{{input $f "months" "Base date plus months" "number"}}{{input $f "days" "plus days" "number"}}</div>{{checkbox $f "end_of_month" "then the last day of that month"}}<p class="hint">A month is added inside the month reached: 31 January plus one month is the last day of February.</p></fieldset>
+<fieldset><legend>Counter</legend><div class="form-grid">{{input $f "prefix" "Letters before the number" "text" "maxlength=20"}}{{input $f "width" "Digits" "number" "min=1" "max=15"}}</div></fieldset>
+<p class="hint">Only the group that fits the source is used.</p>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/versions/{{.D.Version.ID}}">Cancel</a></div></form>{{end}}

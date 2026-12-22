@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Practice printer</h1>
+<p>A printer without paper inside this application. Add a network printer with the address <code>127.0.0.1</code> and this port to try templates and faults before you use a real printer.</p>
+{{if .D.On}}<div class="grid two"><form method="post" action="/practice" class="card"><h2>It reports</h2>{{csrf $}}{{checkbox .D.F "paper" "Out of labels"}}{{checkbox .D.F "ribbon" "Out of ribbon"}}{{checkbox .D.F "head" "Head is open"}}{{checkbox .D.F "pause" "Paused"}}{{if can $ "operator"}}<button type="submit">Set</button>{{end}}</form>
+<section class="card"><dl class="facts"><dt>Listens on</dt><dd>{{.D.Address}}</dd><dt>Formats since the start</dt><dd>{{.D.Count}}</dd></dl></section></div>
+<h2>Last formats</h2>{{range .D.Formats}}<section class="card"><p class="hint">{{datetime .At}}</p><pre>{{.Body}}</pre></section>{{else}}<p class="empty">Nothing was printed yet.</p>{{end}}
+{{else}}<p class="empty">The practice printer is off. A label manager can give it a port in the settings.</p>{{end}}{{end}}

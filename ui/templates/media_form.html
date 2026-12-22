@@ -1,0 +1,5 @@
+{{define "content"}}{{$f := .D.F}}
+<h1>{{.D.Title}}</h1>
+<form method="post" class="card">{{csrf $}}{{formerror $f}}<div class="form-grid">{{input $f "code" "Code" "text" "required" "maxlength=20"}}{{input $f "name" "Name" "text" "maxlength=60"}}{{input $f "material" "Material and glue" "text" "maxlength=80"}}{{input $f "width_mm" "Width, mm" "number" "required" "min=10" "max=220" "step=any"}}{{input $f "height_mm" "Height, mm" "number" "required" "min=5" "max=400" "step=any"}}</div>
+{{if .D.ID}}{{checkbox $f "active" "In use"}}{{end}}<p class="hint">The size of one label, without the gap. It cannot change after a template uses it.</p>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/printers">Cancel</a></div></form>{{end}}

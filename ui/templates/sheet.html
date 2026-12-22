@@ -1,0 +1,6 @@
+{{define "content"}}{{$o := .D.Output}}
+<style>@media print{@page{size:{{.D.Media.WidthMM}}mm {{.D.Media.HeightMM}}mm;margin:0}}</style>
+<div class="screen-only"><div class="page-head"><h1>{{if $o.Sample}}First label{{else}}Labels {{$o.From}} to {{$o.To}}{{end}} of {{.D.Job.Number}}</h1><div class="actions">{{if eq .D.Printer.Mode "browser"}}<button type="button" data-print>Print</button>{{end}}<a class="button{{if eq .D.Printer.Mode "browser"}} ghost{{end}}" href="/outputs/{{$o.ID}}/zpl">Download ZPL</a><a class="button ghost" href="/jobs/{{$o.JobID}}">Back to the job</a></div></div>
+<p>Printer {{.D.Printer.Label}}, {{.D.Media.Label}}. {{if eq .D.Printer.Mode "browser"}}In the print dialog choose the paper size {{.D.Media.WidthMM}} x {{.D.Media.HeightMM}} mm, a scale of 100 % and no margins.{{end}}</p>
+<form method="post" action="/outputs/{{$o.ID}}/confirm" class="card inline">{{csrf $}}<div class="field"><label for="came_out">How many labels came out, good and bad?</label><input id="came_out" name="came_out" type="number" min="0" max="{{$o.Count}}" value="{{$o.Count}}" required></div><button type="submit">Confirm</button><span class="hint">After this the labels cannot be opened again.</span></form></div>
+<div class="sheet">{{range .D.Labels}}<div class="one" style="width:{{.MMW}}mm;height:{{.MMH}}mm">{{template "drawing" .}}</div>{{end}}</div>{{end}}

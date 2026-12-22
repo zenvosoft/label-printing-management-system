@@ -1,0 +1,15 @@
+{{define "content"}}{{$f := .D.F}}
+<h1>{{if .D.Edit}}Element {{.D.Edit}}{{else}}Add element{{end}}, {{.D.Template.Code}} version {{.D.Version.No}}</h1>
+<div class="grid two"><form method="post" class="card" id="element">{{csrf $}}{{formerror $f}}
+{{choose $f "kind" "Kind" .D.Kinds "required"}}{{textarea $f "content" "Content" "maxlength=1000"}}
+<div class="form-grid tight">{{input $f "x" "From the left, mm" "number" "required" "min=0" "step=any"}}{{input $f "y" "From the top, mm" "number" "required" "min=0" "step=any"}}</div>
+<fieldset><legend>Text and box</legend><div class="form-grid tight">{{input $f "w" "Width, mm" "number" "min=0" "step=any"}}{{input $f "size" "Letter height, mm" "number" "min=0" "step=any"}}{{input $f "lines" "Most lines" "number" "min=1"}}{{choose $f "align" "Align" .D.Aligns}}{{input $f "thick" "Line of a box, mm, 0 fills it" "number" "min=0" "step=any"}}</div></fieldset>
+<fieldset><legend>Barcode and box</legend><div class="form-grid tight">{{input $f "h" "Height, mm" "number" "min=0" "step=any"}}{{input $f "module" "Narrowest bar, mm" "number" "min=0" "step=any"}}</div>{{checkbox $f "readable" "Print the content below the bars, in the letter height above"}}</fieldset>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/versions/{{.D.Version.ID}}">Cancel</a></div></form>
+<div><section class="card"><h2>Label now</h2><p class="hint">Click on the label to set the upper left corner.</p><div id="place" data-w="{{.D.Media.WidthMM}}" data-h="{{.D.Media.HeightMM}}">{{template "drawing" .D.Preview.Drawing}}</div></section>
+<section class="card"><h2>Variable data</h2><p>Write these names in brackets anywhere in the content:</p><ul class="names">
+<li><code>{item.code}</code> <code>{item.name}</code>{{range .D.Fields}} <code>{{"{"}}item.{{.Key}}{{"}"}}</code>{{end}}</li>
+<li>{{range .D.Inputs}}<code>{{"{"}}{{.Name}}{{"}"}}</code> {{else}}<span class="hint">no variables yet</span>{{end}}</li>
+<li><code>{job}</code> <code>{order}</code> <code>{label}</code> <code>{labels}</code></li></ul>
+<p class="hint">A date can have its own format: <code>{best:YYMMDD}</code>. A GS1-128 barcode is written with its identifiers in brackets: <code>(01){item.gtin}(17){best:YYMMDD}(10){lot}</code>. Separators are added for you, and check digits are tested.</p></section></div></div>
+<script src="/assets/place.js" defer></script>{{end}}

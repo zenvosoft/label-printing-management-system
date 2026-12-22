@@ -1,0 +1,8 @@
+{{define "content"}}{{$f := .D.F}}
+<h1>{{.D.Title}}</h1>
+<form method="post" class="card">{{csrf $}}{{formerror $f}}
+<div class="form-grid">{{if not .D.ID}}{{input $f "code" "Code" "text" "required" "maxlength=30"}}{{end}}{{input $f "name" "Name on the label" "text" "required" "maxlength=100"}}</div>
+{{range .D.Fields}}{{$n := printf "v_%s" .Key}}{{if eq .Kind "choice"}}{{choose $f $n .Name .Options}}{{else if gt .Max 80}}{{textarea $f $n .Name (printf "maxlength=%d" .Max)}}{{else}}{{input $f $n .Name "text" (printf "maxlength=%d" .Max)}}{{end}}{{else}}<p class="hint">No data fields are defined yet.</p>{{end}}
+{{input $f "reason" "Reason for the change" "text" "maxlength=200"}}
+<p class="hint">Labels keep the approved data until a label manager accepts this proposal.</p>
+<div class="actions"><button type="submit">Save proposal</button><a class="button ghost" href="/items{{if .D.ID}}/{{.D.ID}}{{end}}">Cancel</a></div></form>{{end}}

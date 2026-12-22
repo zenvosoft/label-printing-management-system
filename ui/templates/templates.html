@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Templates</h1>{{if can $ "supervisor"}}<div class="actions"><a class="button" href="/templates/new">Add template</a></div>{{end}}</div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Q}}" placeholder="Code, name or use" aria-label="Search"><label class="check plain"><input type="checkbox" name="all" value="on"{{if .D.All}} checked{{end}}> also those not in use</label><button type="submit">Filter</button></form>
+<div class="table-wrap"><table><thead><tr><th>Template</th><th>Where it goes</th><th>Label stock</th><th>In use</th><th>Next version</th><th class="num">Items</th></tr></thead><tbody>
+{{range .D.Templates}}<tr><td><a href="/templates/{{.ID}}">{{.Code}}</a><br><span class="hint">{{.Name}}</span></td><td>{{.Use}}</td><td>{{.Media.Label}}</td><td>{{if not .Active}}{{badge "muted" "Not in use"}}{{else if .Current.ID}}<a href="/versions/{{.Current.ID}}">v{{.Current.No}}</a>{{else}}–{{end}}</td><td>{{if .Pending.ID}}<a href="/versions/{{.Pending.ID}}">v{{.Pending.No}}</a> {{template "versionstate" .Pending.Status}}{{end}}</td><td class="num">{{.Items}}</td></tr>
+{{else}}<tr><td colspan="6" class="empty">No templates found.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}{{end}}

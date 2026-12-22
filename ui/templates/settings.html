@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Settings</h1>
+<form method="post" class="card">{{csrf $}}{{formerror .D}}
+{{checkbox .D "four_eyes" "Nobody approves or releases his own work"}}
+<div class="form-grid">{{input .D "diff_pct" "Difference that an operator may explain, % of the labels issued" "number" "required" "min=0" "max=100" "step=any"}}{{input .D "max_labels" "Most labels in one job" "number" "required" "min=1" "max=100000"}}{{input .D "min_module" "Warn when the narrowest bar is below, mm" "number" "required" "min=0" "step=any"}}{{input .D "min_bar" "Warn when bars are lower than, mm" "number" "required" "min=0" "step=any"}}{{input .D "practice_port" "Port of the practice printer, empty is off" "number" "min=1024" "max=65535"}}</div>
+<p class="hint">The values for barcodes are only a start. Take the limits for your use from the current GS1 General Specifications or from your customer.</p>
+<button type="submit">Save</button></form>{{end}}

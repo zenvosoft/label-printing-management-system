@@ -1,0 +1,4 @@
+{{define "content"}}
+<div class="page-head"><h1>Print jobs</h1><div class="actions">{{if can $ "operator"}}<a class="button" href="/jobs/new">Prepare a job</a>{{end}}<a class="button ghost" href="{{.D.Export}}">Export CSV</a></div></div>
+{{formerror .D.F}}<form method="get" class="filters">{{input .D.F "q" "Job, order, item, template or lot" "search"}}{{choose .D.F "status" "Status" .D.States}}{{input .D.F "from" "From" "date"}}{{input .D.F "to" "To" "date"}}<button type="submit">Filter</button></form>
+{{template "jobtable" .D.Jobs}}{{pager .D.Pager}}{{end}}

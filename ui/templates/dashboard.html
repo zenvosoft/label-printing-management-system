@@ -1,0 +1,16 @@
+{{define "content"}}{{$d := .D}}
+<div class="page-head"><h1>Dashboard</h1>{{if can $ "operator"}}<div class="actions"><a class="button" href="/jobs/new">Prepare a job</a></div>{{end}}</div>
+{{if not $d.Ready}}<section class="card"><h2>Start here</h2><ol><li>Add the <a href="/printers">label stock and the printers</a>.</li><li>Define the <a href="/fields">data fields</a> that your items need, for example GTIN and net content.</li><li>Propose and approve an <a href="/items">item</a>.</li><li>Design a <a href="/templates">template</a>, submit it and let another manager approve it.</li><li>Allow the template on the page of the item.</li></ol></section>{{end}}
+<div id="live" data-refresh="20">
+<div class="stats"><div class="stat"><strong>{{$d.Today}}</strong><span>labels printed today, in {{$d.TodayJobs}} jobs</span></div>
+<div class="stat"><strong>{{len $d.Jobs}}</strong><span>jobs to print or close</span></div>
+<div class="stat{{if $d.Deliver}} warn{{end}}"><strong>{{len $d.Deliver}}</strong><span>deliveries to confirm</span></div>
+<div class="stat{{if $d.Lost}} bad{{end}}"><strong>{{$d.Lost}}</strong><span>labels not accounted for, last 30 days</span></div></div>
+{{if or $d.Review $d.Items $d.Reprints}}<section class="card"><h2>Waiting for a label manager</h2><ul class="tasks">
+{{range $d.Review}}<li>{{badge "info" "Template"}} <a href="/versions/{{.Pending.ID}}">{{.Label}} v{{.Pending.No}}</a> <span class="hint">{{.Pending.Change}}, {{.Pending.SubmittedBy}}</span></li>{{end}}
+{{range $d.Items}}<li>{{badge "info" "Item data"}} <a href="/items/{{.ID}}">{{.Label}}</a> <span class="hint">{{if .Reason}}{{.Reason}}, {{end}}{{.ProposedBy}} {{ago .ProposedAt}}</span></li>{{end}}
+{{range $d.Reprints}}<li>{{badge "warn" "Reprint"}} <a href="/jobs/{{.ID}}">{{.Number}}</a> {{.Quantity}} labels of {{.ItemCode}} <span class="hint">{{.Reason}}, {{.By}}</span></li>{{end}}</ul></section>{{end}}
+{{if $d.Deliver}}<section class="card"><h2>How many labels came out?</h2><ul class="tasks">{{range $d.Deliver}}<li><a href="/jobs/{{.Job.ID}}">{{.Job.Number}}</a> {{.Count}} labels on {{.Printer.Code}} <span class="hint">{{.By}}, {{ago .CreatedAt}}{{if .Problem}}, {{.Problem}}{{end}}</span></li>{{end}}</ul></section>{{end}}
+<h2>Open jobs</h2>{{template "jobtable" $d.Jobs}}
+<h2>Printers</h2><div class="board">{{range $d.Printers}}<div class="card"><strong>{{.Label}}</strong><br>{{if .Media.ID}}{{.Media.Label}}<br><span class="hint">loaded {{ago .MediaAt}} by {{.MediaBy}}</span>{{else}}{{badge "warn" "No roll recorded"}}{{end}}{{if .Problem}}<p class="notice bad">{{.Problem}}</p>{{end}}</div>{{else}}<p class="empty">No printers yet.</p>{{end}}</div>
+</div>{{end}}

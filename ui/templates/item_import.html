@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Import item data</h1>
+<form method="post" enctype="multipart/form-data" class="card">{{csrf $}}{{formerror .D.F}}
+<div class="field"><label for="file">CSV file</label><input id="file" name="file" type="file" accept=".csv,text/csv"></div>
+{{textarea .D.F "text" "Or paste the list"}}{{input .D.F "reason" "Reason, for example the number of the data sheet" "text" "required" "maxlength=200"}}
+<p class="hint">The first line names the columns: <code>code,name{{range .D.Fields}},{{.Key}}{{end}}</code>. Columns that are left out keep their data. Commas or semicolons separate them. Every line with a difference becomes a proposal. If one line is wrong, nothing is imported.</p>
+<div class="actions"><button type="submit">Import</button><a class="button ghost" href="/items">Cancel</a></div></form>{{end}}

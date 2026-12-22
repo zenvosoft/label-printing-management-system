@@ -1,0 +1,5 @@
+{{define "content"}}{{$f := .D.F}}
+<h1>{{.D.Title}}</h1>
+<form method="post" class="card">{{csrf $}}{{formerror $f}}<div class="form-grid">{{input $f "code" "Code" "text" "required" "maxlength=20"}}{{input $f "name" "Name" "text" "maxlength=60"}}{{input $f "area" "Area" "text" "maxlength=60"}}{{choose $f "mode" "Way to print" .D.A "required"}}{{choose $f "dpi" "Resolution" .D.B "required"}}{{input $f "host" "Address, for a network printer" "text" "maxlength=100"}}{{input $f "port" "Port, usually 9100" "number" "min=1" "max=65535"}}</div>
+{{checkbox $f "ask_status" "Ask a network printer for paper, ribbon and head before each delivery"}}{{if .D.ID}}{{checkbox $f "active" "In use"}}{{end}}
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/printers">Cancel</a></div></form>{{end}}

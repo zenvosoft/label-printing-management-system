@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Prepare a print job</h1>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Q}}" placeholder="Item code, name or data" aria-label="Search"><button type="submit">Search</button></form>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Label</th><th>Where it goes</th><th></th></tr></thead><tbody>
+{{range .D.Rows}}<tr><td>{{.Item.Code}}<br><span class="hint">{{.Item.Name}}</span></td><td>{{.Template.Label}} v{{.Template.Current.No}}<br><span class="hint">{{.Template.Media.Label}}</span></td><td>{{.Template.Use}}</td><td><a class="button" href="/jobs/new?item={{.Item.ID}}&amp;template={{.Template.ID}}">Choose</a></td></tr>
+{{else}}<tr><td colspan="4" class="empty">No label is ready. An item needs approved data and a template with an approved version.</td></tr>{{end}}</tbody></table></div>
+<p class="hint">Only approved items with an allowed and approved template are listed, at most about 100. Search to find others.</p>{{end}}

@@ -1,0 +1,5 @@
+{{define "content"}}{{$f := .D.F}}
+<h1>{{.D.Title}}</h1>
+<form method="post" class="card">{{csrf $}}{{formerror $f}}<div class="form-grid">{{if .D.ID}}<div class="field"><label for="f-key">Key</label><input id="f-key" name="key" type="text" value="{{$f.Get "key"}}" readonly></div>{{else}}{{input $f "key" "Key, for example gtin" "text" "required" "maxlength=20"}}{{end}}{{input $f "name" "Name" "text" "required" "maxlength=60"}}{{choose $f "kind" "Kind" .D.A "required"}}{{input $f "max" "Most characters" "number" "required" "min=1" "max=2000"}}{{input $f "choices" "Values of a list, separated by commas" "text" "maxlength=500"}}</div>
+{{checkbox $f "required" "Every item needs a value"}}{{if .D.ID}}{{checkbox $f "active" "In use"}}{{end}}<p class="hint">New rules are tested when data is proposed. Data that is approved already stays as it is.</p>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/fields">Cancel</a></div></form>{{end}}

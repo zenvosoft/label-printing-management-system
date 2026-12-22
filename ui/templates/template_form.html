@@ -1,0 +1,5 @@
+{{define "content"}}
+<h1>{{.D.Title}}</h1>
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=30"}}{{input .D.F "name" "Name" "text" "required" "maxlength=80"}}{{input .D.F "use" "Where the label goes, for example front of the case" "text" "maxlength=80"}}{{choose .D.F "media_id" "Label stock" .D.A "required"}}</div>
+{{if .D.ID}}{{checkbox .D.F "active" "In use"}}{{end}}
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/templates{{if .D.ID}}/{{.D.ID}}{{end}}">Cancel</a></div></form>{{end}}

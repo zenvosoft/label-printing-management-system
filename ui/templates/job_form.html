@@ -1,0 +1,11 @@
+{{define "content"}}{{$f := .D.F}}
+<h1>{{.D.Template.Code}} for {{.D.Item.Label}}</h1>
+<div class="grid two"><form method="post" action="/jobs/new" class="card">{{csrf $}}{{formerror $f}}
+<input type="hidden" name="item_id" value="{{.D.Item.ID}}"><input type="hidden" name="template_id" value="{{.D.Template.ID}}">
+{{range .D.Inputs}}{{$n := printf "v_%s" .Name}}{{if eq .Source "ask"}}{{input $f $n .Label "text" (printf "maxlength=%d" .Max)}}<p class="hint under">{{.Describe}}</p>{{else if eq .Source "choice"}}{{choose $f $n .Label .Options "required"}}{{else if eq .Source "askdate"}}{{input $f $n .Label "date" "required"}}{{end}}{{end}}
+{{input $f "base" "Base date, for example the production date" "date" "required"}}
+{{if .D.Dates}}<ul class="hint under">{{range .D.Inputs}}{{if eq .Source "date"}}<li>{{.Label}}: {{.Describe}}</li>{{end}}{{end}}</ul>{{end}}
+<div class="form-grid">{{input $f "quantity" "Labels" "number" "required" "min=1"}}{{input $f "order" "Production order" "text" "maxlength=40"}}</div>
+{{choose $f "printer_id" "Printer" .D.Printers "required"}}
+<div class="actions"><button type="submit">Prepare job</button><a class="button ghost" href="/jobs/new">Back</a></div></form>
+<section class="card"><h2>What the label looks like</h2>{{template "preview" .D.Preview}}<p class="hint">Fields that you fill in are shown with 8 in every place.</p></section></div>{{end}}

@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Items</h1>{{if can $ "operator"}}<div class="actions"><a class="button" href="/items/new">Propose item</a><a class="button ghost" href="/items/import">Import CSV</a></div>{{end}}</div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Q}}" placeholder="Code, name or data" aria-label="Search"><select name="state" aria-label="Status"><option value="">In use</option><option value="waiting"{{if eq .D.State "waiting"}} selected{{end}}>Waiting for approval</option><option value="inactive"{{if eq .D.State "inactive"}} selected{{end}}>Not in use</option></select><button type="submit">Filter</button></form>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th class="num">Revision</th><th class="num">Templates</th><th>Status</th></tr></thead><tbody>
+{{range .D.Items}}<tr><td class="nowrap"><a href="/items/{{.ID}}">{{.Code}}</a></td><td>{{if .Name}}{{.Name}}{{else}}{{.NewName}}{{end}}</td><td class="num">{{if .Revision}}{{.Revision}}{{end}}</td><td class="num">{{len .Templates}}</td><td>{{if .Waiting}}{{badge "warn" "Proposal waiting"}}{{else if not .Active}}{{badge "muted" "Not in use"}}{{else}}{{badge "good" "Approved"}}{{end}}</td></tr>
+{{else}}<tr><td colspan="5" class="empty">No items found.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}{{end}}
